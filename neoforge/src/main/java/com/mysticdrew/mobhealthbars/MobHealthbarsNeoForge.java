@@ -1,5 +1,6 @@
 package com.mysticdrew.mobhealthbars;
 
+import com.mysticdrew.mobhealthbars.config.HealthbarConfig;
 import com.mysticdrew.mobhealthbars.hide.HideMarkerReader;
 import com.mysticdrew.mobhealthbars.net.HealthbarVisibilityPayload;
 import com.mysticdrew.mobhealthbars.net.HiddenEntityCache;
@@ -9,6 +10,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -26,6 +28,7 @@ public class MobHealthbarsNeoForge
         NeoForge.EVENT_BUS.addListener(this::onStartTracking);
         if (FMLEnvironment.getDist() == Dist.CLIENT)
         {
+            HealthbarConfig.load(FMLPaths.CONFIGDIR.get());
             NeoForge.EVENT_BUS.addListener(this::onClientLoggingOut);
         }
     }
