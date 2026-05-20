@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.phys.Vec3;
 
 /**
  * Submits the billboarded health bar above a living entity. All sizes below are
@@ -38,17 +37,17 @@ public final class HealthbarRenderer
         {
             return;
         }
-        Vec3 anchor = state.nameTagAttachment;
-        if (anchor == null)
-        {
-            return;
-        }
 
         Font font = Minecraft.getInstance().font;
         int light = state.lightCoords;
 
+        // Anchor above the head. boundingBoxHeight is populated for every entity;
+        // nameTagAttachment is not - vanilla only sets it for entities currently
+        // showing a name tag, so it is null for ordinary mobs.
+        double anchorY = state.boundingBoxHeight + 0.5 + EXTRA_LIFT;
+
         poseStack.pushPose();
-        poseStack.translate(anchor.x, anchor.y + 0.5 + EXTRA_LIFT, anchor.z);
+        poseStack.translate(0.0, anchorY, 0.0);
         poseStack.mulPose(camera.orientation);
         poseStack.scale(SCALE, -SCALE, SCALE);
 
