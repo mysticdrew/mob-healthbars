@@ -4,7 +4,10 @@
   "package": "com.mysticdrew.mobhealthbars.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
-  "client": [],
+  "client": [
+    "LivingEntityRenderStateMixin",
+    "LivingEntityRendererMixin"
+  ],
   "server": [],
   "injectors": {
     "defaultRequire": 1
