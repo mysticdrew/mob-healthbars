@@ -32,7 +32,9 @@ public class MobHealthbarsNeoForge
 
     private void registerPayloads(RegisterPayloadHandlersEvent event)
     {
-        PayloadRegistrar registrar = event.registrar("1");
+        // optional() so a client with this mod can still join a NeoForge server
+        // that does not have it - the channel is not treated as required.
+        PayloadRegistrar registrar = event.registrar("1").optional();
         registrar.playToClient(HealthbarVisibilityPayload.TYPE, HealthbarVisibilityPayload.STREAM_CODEC,
                 (payload, context) -> HiddenEntityCache.set(payload.entityId(), payload.hidden()));
     }
