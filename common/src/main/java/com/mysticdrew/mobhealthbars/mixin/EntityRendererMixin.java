@@ -31,8 +31,10 @@ public abstract class EntityRendererMixin
             poseStack.pushPose();
             poseStack.translate(0.0F, MOBHEALTHBARS_NAME_LIFT, 0.0F);
         }
-        else
+        else if (state.nameTag != null)
         {
+            // Suppress the vanilla name only when the mob actually has one, so
+            // it does not duplicate the name the health bar renderer draws.
             ci.cancel();
         }
     }
