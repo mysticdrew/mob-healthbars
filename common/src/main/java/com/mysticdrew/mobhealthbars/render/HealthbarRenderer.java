@@ -25,11 +25,13 @@ import net.minecraft.util.FormattedCharSequence;
 public final class HealthbarRenderer
 {
     private static final float SCALE = 0.025F;
-    private static final float BAR_WIDTH = 40.0F;
+    private static final float BAR_WIDTH = 50.0F;
     private static final float BAR_HEIGHT = 13.0F;
     private static final float INSET = 1.0F;
     private static final float BAR_TOP = -BAR_HEIGHT / 2.0F;
     private static final float EXTRA_LIFT = 0.0F;
+    // Visible ink height of MC digit/capital glyphs inside the 9px lineHeight.
+    private static final float GLYPH_INK_HEIGHT = 7.0F;
     // Depth step between stacked layers, toward the camera. Tiny in world units
     // (1.0 * SCALE = 0.025 blocks) but enough to settle the depth test.
     private static final float LAYER_Z = 1.0F;
@@ -89,7 +91,10 @@ public final class HealthbarRenderer
         // Numbers in front of the fill, centered inside the bar.
         FormattedCharSequence label = Component.literal(data.mobhealthbars$label()).getVisualOrderText();
         float labelX = -font.width(label) / 2.0F;
-        float labelY = BAR_TOP + (BAR_HEIGHT - font.lineHeight) / 2.0F;
+        // MC digit and capital glyphs are about 7px of ink, top-weighted inside
+        // the 9px lineHeight. Center on that visible height so the text looks
+        // centered, not the full lineHeight.
+        float labelY = BAR_TOP + (BAR_HEIGHT - GLYPH_INK_HEIGHT) / 2.0F;
         poseStack.pushPose();
         poseStack.translate(0.0F, 0.0F, LAYER_Z * 2.0F);
         collector.submitText(poseStack, labelX, labelY, label, false,
